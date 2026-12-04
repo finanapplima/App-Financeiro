@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {occurrenceDay,projection} from '../app/planning.mjs';
+test('monthly dates retain original day',()=>{assert.equal(occurrenceDay('2026-01-31',1),'2026-02-28');assert.equal(occurrenceDay('2026-01-31',2),'2026-03-31');assert.equal(occurrenceDay('2027-12-31',2),'2028-02-29');});
+test('projection includes overdue and excludes later months',()=>assert.equal(projection(45000,[{day:'2026-11-30',kind:'expense',amount_cents:10000},{day:'2026-12-20',kind:'income',amount_cents:30000},{day:'2027-01-01',kind:'expense',amount_cents:20000}],'2026-12-04','2026-12-31'),65000));

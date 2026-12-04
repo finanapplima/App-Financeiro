@@ -1,0 +1,2 @@
+export function occurrenceDay(day,i){const [y,m,d]=day.split('-').map(Number);const first=new Date(Date.UTC(y,m-1+i,1));const last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();first.setUTCDate(Math.min(d,last));return first.toISOString().slice(0,10);}
+export function projection(balance,items,now,horizon){return balance+items.filter(x=>x.day<=horizon).reduce((n,x)=>n+(x.kind==='income'?1:-1)*Number(x.amount_cents),0);}
