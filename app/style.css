@@ -7,3 +7,6 @@ fieldset{border:1px solid #293444;border-radius:14px;padding:14px;margin:16px 0;
 
 .plan-row{margin:12px 0}.plan-row button{width:100%}@media(max-width:849px){.app-nav{overflow-x:auto}.app-nav button{flex:1 0 45px}}
 .metric progress.warn{accent-color:#e9a23b}.metric progress.over{accent-color:#ef6475}@media(max-width:849px){.app-nav button{flex:1 0 48px}}
+
+/* Ações financeiras: separação e contraste */
+.record-actions{display:grid;gap:12px;margin-top:14px}.danger{background:#321b25;color:#fda4af;border:1px solid #b94b60}.edit-action{background:#254b72;color:#e0f2fe}.plan-row>button{margin-top:12px}.card-action form{padding:12px}.record-actions button{min-height:48px}.danger:focus-visible{outline-color:#fda4af}
