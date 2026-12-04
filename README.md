@@ -1,4 +1,4 @@
-# App Financeiro v0.1.0
+# App Financeiro v0.1.1
 Fundação experimental, sem dados financeiros. Node.js 22 recomendado.
 
 ## Publicação
@@ -13,3 +13,6 @@ Copie .env.example para .env.local e preencha os valores públicos. Execute npm 
 
 ## Limites
 Sem tabelas financeiras, RLS financeira, notificações, IA ou funcionamento offline. Manifesto e ícones preparados; instalação precisa ser validada em dispositivos. O serviço de e-mail padrão do Supabase pode restringir destinatários; SMTP próprio pode ser necessário. Dependências e compilação não verificadas no ambiente de geração por falta de acesso ao registro npm. Não é uma versão de produção.
+
+## Correção 0.1.1
+Validação da URL e chave pública, normalização de /rest/v1, mensagens persistentes de configuração e diagnóstico de autenticação. Execute npm test (8 testes unitários). A chave precisa ser válida e pertencer ao projeto; o código não pode corrigir credenciais externas.

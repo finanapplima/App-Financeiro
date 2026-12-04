@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateConfig,authMessage} from '../app/auth-config.mjs';
+const url='https://abc.supabase.co',key='sb_publishable_example';
+test('valid config',()=>assert.deepEqual(validateConfig(url,key),{url,key}));
+test('normalizes REST URL and whitespace',()=>assert.deepEqual(validateConfig(' '+url+'/rest/v1 ',' '+key+' '),{url,key}));
+test('missing variables',()=>assert.throws(()=>validateConfig(url,''),/ausente/));
+test('rejects secret and invalid keys',()=>{for(const k of ['sb_secret_example','wrong','"'+key+'"'])assert.throws(()=>validateConfig(url,k),/Publishable/)});
+test('rejects wrong URLs',()=>{for(const u of ['http://abc.supabase.co','https://evil.com','https://abc.supabase.co/auth/v1'])assert.throws(()=>validateConfig(u,key))});
+test('401 actionable message',()=>assert.match(authMessage({status:401}),/Chave pública/));
+test('rate limit',()=>assert.match(authMessage({status:429}),/Limite/));
+test('does not leak raw errors',()=>assert.equal(authMessage({message:'secret-value'}),'Não foi possível concluir.'));

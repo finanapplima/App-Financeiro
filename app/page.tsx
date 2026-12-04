@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
+import { validateConfig, authMessage } from './auth-config.mjs';
 type Mode = 'login' | 'signup' | 'forgot' | 'reset';
 export default function Home() {
  const [client,setClient]=useState<SupabaseClient|null>(null);
@@ -8,12 +9,11 @@ export default function Home() {
  const [mode,setMode]=useState<Mode>('login');
  const [ready,setReady]=useState(false); const [busy,setBusy]=useState(false);
  const [email,setEmail]=useState(''); const [name,setName]=useState(''); const [password,setPassword]=useState('');
+ const [configError,setConfigError]=useState('');
  const [message,setMessage]=useState(''); const [error,setError]=useState(false);
  useEffect(()=>{
-  const url=process.env.NEXT_PUBLIC_SUPABASE_URL; const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if(!url||!key){setMessage('Configuração do Supabase ausente.');setError(true);setReady(true);return;}
   let db:SupabaseClient;
-  try {db=createClient(url,key);} catch {setMessage('Configuração inválida.');setError(true);setReady(true);return;}
+  try {const {url,key}=validateConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);db=createClient(url,key);} catch (err) {setConfigError(err instanceof Error?err.message:'Configuração inválida.');setReady(true);return;}
   setClient(db);
   const {data:{subscription}}=db.auth.onAuthStateChange((event,current)=>{setSession(current);if(event==='PASSWORD_RECOVERY')setMode('reset');setReady(true);});
   return ()=>subscription.unsubscribe();
@@ -27,7 +27,7 @@ export default function Home() {
    else if(mode==='reset'){const {error}=await client.auth.updateUser({password});if(error)throw error;change('login');setMessage('Senha atualizada.');}
    else {const {error}=await client.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;}
    setPassword('');
-  } catch {setError(true);setMessage('Não foi possível concluir. Confira os dados ou tente novamente mais tarde.');} finally {setBusy(false);}
+  } catch (err) {setError(true);setMessage(authMessage(err));} finally {setBusy(false);}
  }
  async function logout(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;change('login');}catch{setError(true);setMessage('Não foi possível sair. Tente novamente.');}finally{setBusy(false);}}
  return <main><header><span className="logo">F</span><div><strong>App Financeiro</strong><small>Seu dinheiro, com clareza.</small></div></header>
@@ -35,7 +35,9 @@ export default function Home() {
  {mode==='signup'&&<label>Nome<input required maxLength={100} autoComplete="name" value={name} onChange={e=>setName(e.target.value)}/></label>}
  {mode!=='reset'&&<label>E-mail<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label>}
  {mode!=='forgot'&&<label>{mode==='reset'?'Nova senha':'Senha'}<input required type="password" minLength={mode==='login'?1:8} autoComplete={mode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
- <button disabled={busy||!client}>{busy?'Aguarde…':{login:'Entrar',signup:'Cadastrar',forgot:'Enviar instruções',reset:'Salvar senha'}[mode]}</button></form>
+ {mode!=='login'&&mode!=='forgot'&&<small>Use pelo menos 8 caracteres na senha.</small>}
+ <button type="submit" disabled={busy||!client}>{busy?'Aguarde…':{login:'Entrar',signup:'Cadastrar',forgot:'Enviar instruções',reset:'Salvar senha'}[mode]}</button></form>
  {mode==='login'?<div className="links"><button className="link" onClick={()=>change('signup')}>Criar conta</button><button className="link" onClick={()=>change('forgot')}>Esqueci a senha</button></div>:mode!=='reset'&&<button className="link" onClick={()=>change('login')}>Voltar ao login</button>}</section>}
- {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.1.0 · Ambiente de testes</footer></main>;
+ {configError&&<p className="error" role="alert">{configError}</p>}
+ {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.1.1 · Ambiente de testes</footer></main>;
 }

@@ -1,1 +1,23 @@
-{"name":"app-financeiro","version":"0.1.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","test":"node --test"},"dependencies":{"next":"^16.0.10","react":"^19.2.3","react-dom":"^19.2.3","@supabase/supabase-js":"^2.89.0"},"devDependencies":{"typescript":"^5.9.3","@types/node":"^22","@types/react":"^19","@types/react-dom":"^19"}}
+{
+  "name": "app-financeiro",
+  "version": "0.1.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "^16.0.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "@supabase/supabase-js": "^2.89.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
