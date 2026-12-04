@@ -31,7 +31,7 @@ export default function Home() {
   } catch (err) {setError(true);setMessage(authMessage(err));} finally {setBusy(false);}
  }
  async function logout(){if(!client||busy)return;setBusy(true);try{const {error}=await client.auth.signOut();if(error)throw error;change('login');}catch{setError(true);setMessage('Não foi possível sair. Tente novamente.');}finally{setBusy(false);}}
- return <main><header><span className="logo">F</span><div><strong>App Financeiro</strong><small>Seu dinheiro, com clareza.</small></div></header>
+ return <main className={session&&mode!=='reset'?'app-main':undefined}><header><span className="logo">F</span><div><strong>App Financeiro</strong><small>Seu dinheiro, com clareza.</small></div></header>
  {!ready?<section className="panel" role="status">Carregando…</section>:session&&mode!=='reset'?<><section className="panel"><span className="eyebrow">VISÃO GERAL</span><h1>Olá, {String(session.user.user_metadata?.display_name||'bem-vindo')}</h1></section>{client&&<Finance key={session.user.id} db={client}/>}<section className="panel"><h2>Meu perfil</h2><p>{session.user.email}</p><button disabled={busy} onClick={logout}>Sair da conta</button></section></>:<section className="panel"><span className="eyebrow">ACESSO SEGURO</span><h1>{{login:'Entrar',signup:'Criar conta',forgot:'Recuperar senha',reset:'Nova senha'}[mode]}</h1><form onSubmit={submit}>
  {mode==='signup'&&<label>Nome<input required maxLength={100} autoComplete="name" value={name} onChange={e=>setName(e.target.value)}/></label>}
  {mode!=='reset'&&<label>E-mail<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label>}
@@ -40,5 +40,5 @@ export default function Home() {
  <button type="submit" disabled={busy||!client}>{busy?'Aguarde…':{login:'Entrar',signup:'Cadastrar',forgot:'Enviar instruções',reset:'Salvar senha'}[mode]}</button></form>
  {mode==='login'?<div className="links"><button className="link" onClick={()=>change('signup')}>Criar conta</button><button className="link" onClick={()=>change('forgot')}>Esqueci a senha</button></div>:mode!=='reset'&&<button className="link" onClick={()=>change('login')}>Voltar ao login</button>}</section>}
  {configError&&<p className="error" role="alert">{configError}</p>}
- {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.2.0 · Ambiente de testes</footer></main>;
+ {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.3.0 · Ambiente de testes</footer></main>;
 }
