@@ -16,3 +16,6 @@ Sem tabelas financeiras, RLS financeira, notificações, IA ou funcionamento off
 
 ## Correção 0.1.1
 Validação da URL e chave pública, normalização de /rest/v1, mensagens persistentes de configuração e diagnóstico de autenticação. Execute npm test (8 testes unitários). A chave precisa ser válida e pertencer ao projeto; o código não pode corrigir credenciais externas.
+
+## v0.2.0
+Antes de publicar, execute supabase/001_finance.sql no SQL Editor do projeto existente. Não altere variáveis de ambiente. Contas e categorias podem ser criadas; movimentações podem ser criadas, editadas e excluídas. Saldo considera lançamentos até hoje, em reais, e saldo inicial. Lançamentos futuros ficam no histórico, mas não no saldo nem nos totais até a data. Teste com dados fictícios e duas contas de usuário antes de inserir dados reais. Não inclui transferências, cartões ou notificações.

@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {cents,totals} from '../app/finance.mjs';
+test('centavos',()=>{assert.equal(cents('12,35'),1235);assert.equal(cents('-0.01'),-1);assert.throws(()=>cents('1.234'));assert.throws(()=>cents('abc'));});
+test('saldo e competência',()=>assert.deepEqual(totals([{opening_cents:10000}],[{day:'2026-11-01',kind:'income',amount_cents:500},{day:'2026-12-01',kind:'expense',amount_cents:200},{day:'2026-12-02',kind:'income',amount_cents:300},{day:'2026-12-30',kind:'expense',amount_cents:900}], '2026-12','2026-12-04'),{balance:10600,income:300,expense:200}));
