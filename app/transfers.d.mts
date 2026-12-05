@@ -1,0 +1,1 @@
+export function accountBalance(account:{id:string;opening_cents:number},entries:{account_id:string;day:string;kind:string;amount_cents:number}[],transfers:{source_id:string;destination_id:string;day:string;amount_cents:number;canceled:boolean;reversal_day:string|null}[],now:string):number;

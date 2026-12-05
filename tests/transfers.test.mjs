@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {accountBalance} from '../app/transfers.mjs';
+const a={id:'a',opening_cents:10000},b={id:'b',opening_cents:0},t={source_id:'a',destination_id:'b',amount_cents:3000,day:'2026-12-01',canceled:false,reversal_day:null};
+test('transfer preserves total',()=>{assert.equal(accountBalance(a,[],[t],'2026-12-05'),7000);assert.equal(accountBalance(b,[],[t],'2026-12-05'),3000)});test('cancel removes effect',()=>assert.equal(accountBalance(a,[],[{...t,canceled:true}],'2026-12-05'),10000));test('reversal respects date',()=>{const r={...t,reversal_day:'2026-12-05'};assert.equal(accountBalance(a,[],[r],'2026-12-04'),7000);assert.equal(accountBalance(a,[],[r],'2026-12-05'),10000)});
