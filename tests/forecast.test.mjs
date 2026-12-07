@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {forecast} from '../app/forecast.mjs';
+const item=(day,kind,amount_cents)=>({day,kind,amount_cents});
+test('overdue, today, horizon inclusive, future excluded and deficit',()=>{const f=forecast(100,[item('2026-12-01','expense',150),item('2026-12-08','income',100),item('2027-01-06','expense',20),item('2027-01-07','expense',999)],'2026-12-07',30);assert.equal(f.balance,30);assert.equal(f.minimum,-50);assert.equal(f.negativeDay,'2026-12-07');assert.equal(f.rows.length,3);});
+test('same-day net and empty horizon',()=>{const f=forecast(0,[item('2026-12-08','expense',100),item('2026-12-08','income',100)],'2026-12-07',90);assert.equal(f.negativeDay,null);assert.equal(f.balance,0);assert.equal(forecast(10,[],'2026-12-07',60).balance,10);});
