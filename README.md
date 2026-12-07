@@ -19,3 +19,6 @@ Validação da URL e chave pública, normalização de /rest/v1, mensagens persi
 
 ## v0.2.0
 Antes de publicar, execute supabase/001_finance.sql no SQL Editor do projeto existente. Não altere variáveis de ambiente. Contas e categorias podem ser criadas; movimentações podem ser criadas, editadas e excluídas. Saldo considera lançamentos até hoje, em reais, e saldo inicial. Lançamentos futuros ficam no histórico, mas não no saldo nem nos totais até a data. Teste com dados fictícios e duas contas de usuário antes de inserir dados reais. Não inclui transferências, cartões ou notificações.
+
+## v0.19.0
+Central de inteligência: projeção de 90 dias, margem estimada, reserva configurável localmente e simulador sem gravação. Índice heurístico, não avaliação de crédito. Não requer nova migração SQL. Testar navegação Mais > Inteligência, valores, privacidade, responsividade e regressão antes de homologar.
