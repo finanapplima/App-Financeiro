@@ -40,5 +40,5 @@ export default function Home() {
  <button type="submit" disabled={busy||!client}>{busy?'Aguarde…':{login:'Entrar',signup:'Cadastrar',forgot:'Enviar instruções',reset:'Salvar senha'}[mode]}</button></form>
  {mode==='login'?<div className="links"><button className="link" onClick={()=>change('signup')}>Criar conta</button><button className="link" onClick={()=>change('forgot')}>Esqueci a senha</button></div>:mode!=='reset'&&<button className="link" onClick={()=>change('login')}>Voltar ao login</button>}</section>}
  {configError&&<p className="error" role="alert">{configError}</p>}
- {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.20.0 · Ambiente de testes</footer></main>;
+ {message&&<p className={error?'error':'notice'} role={error?'alert':'status'}>{message}</p>}<footer>Versão 0.21.0 · Ambiente de testes</footer></main>;
 }
